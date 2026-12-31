@@ -15,8 +15,11 @@
       rbf = "nixos-rebuild switch --flake ~/nixos --sudo";
       sqlup = "docker-compose -f ~/dev/databases/sqlserver/docker-compose.yml up -d";
       sqlstop = "docker-compose -f ~/dev/databases/sqlserver/docker-compose.yml stop"; 
-    };
+    };  
+  };
 
-  
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 }
