@@ -20,6 +20,16 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.zswap.enable = true;
 
+  boot.loader.systemd-boot.configurationLimit = 10;
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
+nix.optimise.automatic = true;
+
   boot.kernelParams = [
     "hid_apple.fnmode=2"
     # El evento ACPI en GPIO 4 se dispara al suspender con monitor externo
