@@ -14,10 +14,6 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    kmail
-    ktnef
-    kontact
-    merkuro
-  ];
+  # Suite de correo, calendario y contactos (KMail, Kontact, Merkuro, Akonadi)
+  programs.kde-pim.enable = false;
 }
