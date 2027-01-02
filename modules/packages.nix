@@ -4,12 +4,11 @@
   programs.firefox.enable = true;
 
   environment.systemPackages = with pkgs; [
-    vim
+    kitty
     wget
     neovim
     fastfetch
     btop
-    ghostty
     git
     spotify
     teams-for-linux
@@ -18,5 +17,6 @@
     dbeaver-bin
     claude-code
     onlyoffice-desktopeditors
+    lenovo-legion
   ];
 }
