@@ -11,6 +11,12 @@ in
     ];
   };
 
+  # Pantalla de login de Pollen (reemplaza a SDDM)
+  imports = [ pollen.nixosModules.pollen-login ];
+  services.displayManager.pollen-login = {
+    enable = true;
+  };
+
   programs.umbriel = {
     enable = true;
     package = packages.umbriel;

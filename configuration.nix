@@ -4,7 +4,6 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./modules/kde.nix
       ./modules/auto-cpufreq.nix
       ./modules/nvidia.nix
       ./modules/audio.nix
