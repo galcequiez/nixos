@@ -1,11 +1,10 @@
 {
   description = "Flakes with Disko and Home-Manager";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     
@@ -26,18 +25,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    pollen = {
+      url = "github:noctalia-dev/pollen/cachix";
+    };
+
   }; 
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, helium, ... }@inputs:
-  let
-    pkgs-unstable = import nixpkgs-unstable {
-        system = "x86_64-linux";
-        config.allowUnfree = true;
-    };
-  in {
+  outputs = { self, nixpkgs, home-manager, disko, helium, pollen, ... }@inputs:
+  {
     nixosConfigurations.nixos33 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs pkgs-unstable; };
+      specialArgs = { inherit inputs pollen; };
       modules = [
         disko.nixosModules.disko
         ./disko.nix
@@ -49,7 +47,7 @@
             useUserPackages = true;
             users.gxbbab = import ./home/home.nix;
             backupFileExtension = "backup";
-            extraSpecialArgs = { inherit inputs pkgs-unstable; };
+            extraSpecialArgs = { inherit inputs; };
           };
         }
       ];

@@ -13,6 +13,7 @@
       ./modules/gaming.nix
       ./modules/nix-ld.nix
       ./modules/packages.nix
+      ./modules/pollen.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
